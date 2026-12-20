@@ -3,8 +3,11 @@
   <ImportGroup Label="PropertySheets" />
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
-    <IncludePath>D:\openCV\opencv4.14\build\include\opencv2;D:\openCV\opencv4.14\build\include;$(IncludePath)</IncludePath>
-    <LibraryPath>D:\openCV\opencv4.14\build\x64\vc18\lib;$(LibraryPath)</LibraryPath>
+    <!-- OpenCV 4.14 root. Default: relative to this file (repo at <drive>:\rxs-repos\rxs-algorithms\modules\minimum_zone -> <drive>:\openCV\opencv4.14).
+         Override: set env var OpenCvRoot or pass /p:OpenCvRoot=... -->
+    <OpenCvRoot Condition="'$(OpenCvRoot)'==''">$(MSBuildThisFileDirectory)..\..\..\..\openCV\opencv4.14</OpenCvRoot>
+    <IncludePath>$(OpenCvRoot)\build\include\opencv2;$(OpenCvRoot)\build\include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(OpenCvRoot)\build\x64\vc18\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
     <Link>
