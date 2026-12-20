@@ -6,7 +6,12 @@
     <IncludePath>D:\openCV\opencv4.14\build\include\opencv2;D:\openCV\opencv4.14\build\include;$(IncludePath)</IncludePath>
     <LibraryPath>D:\openCV\opencv4.14\build\x64\vc18\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
-  <ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <Link>
+      <AdditionalDependencies>opencv_world4140d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'!='Debug'">
     <Link>
       <AdditionalDependencies>opencv_world4140.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
