@@ -3,12 +3,12 @@
   <ImportGroup Label="PropertySheets" />
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
-    <IncludePath>D:\opencv4.8\opencv\build\include\opencv2;D:\opencv4.8\opencv\build\include;$(IncludePath)</IncludePath>
-    <LibraryPath>D:\opencv4.8\opencv\build\x64\vc16\lib;$(LibraryPath)</LibraryPath>
+    <IncludePath>D:\openCV\opencv4.14\build\include\opencv2;D:\openCV\opencv4.14\build\include;$(IncludePath)</IncludePath>
+    <LibraryPath>D:\openCV\opencv4.14\build\x64\vc18\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <Link>
-      <AdditionalDependencies>opencv_world480.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>opencv_world4140.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup />
