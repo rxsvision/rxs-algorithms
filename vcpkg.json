@@ -9,12 +9,14 @@
         },
         {
             "name": "opencv4",
-            "version>=": "4.8.0"
+            "version>=": "4.8.0",
+            "default-features": false,
+            "features": [ "calib3d", "jpeg", "png", "tiff", "highgui" ]
         },
         {
             "name": "eigen3",
             "version>=": "3.4.0"
         }
     ],
-    "builtin-baseline": "fb67f8d52560208f80b08db2528631a73a6e0d0c"
+    "builtin-baseline": "db20020a4860fff83f4345c0f67f24eba553b7d7"
 }
