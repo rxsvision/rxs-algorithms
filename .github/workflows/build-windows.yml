@@ -47,6 +47,21 @@ jobs:
           # used to resolve port versions comes from this checkout.
           vcpkgGitCommitId: "db20020a4860fff83f4345c0f67f24eba553b7d7"
 
+      - name: Verify vcpkg pin matches builtin-baseline
+        shell: pwsh
+        run: |
+          $baseline = (Get-Content vcpkg.json -Raw | ConvertFrom-Json).'builtin-baseline'
+          if (-not $baseline) { throw 'vcpkg.json has no builtin-baseline' }
+          $m = Select-String -Path .github/workflows/build-windows.yml -Pattern 'vcpkgGitCommitId:\s*"([0-9a-f]{40})"'
+          if (-not $m) { throw 'vcpkgGitCommitId not found in workflow' }
+          $pinned = $m.Matches[0].Groups[1].Value
+          Write-Host "builtin-baseline    = $baseline"
+          Write-Host "vcpkgGitCommitId    = $pinned"
+          if ($baseline -ne $pinned) {
+            throw "Mismatch: vcpkg.json baseline=$baseline but workflow vcpkgGitCommitId=$pinned. The vcpkg checkout must contain the version database entry for the baseline, otherwise 'no version database entry for <port>' errors occur."
+          }
+          Write-Host 'OK: vcpkg pin matches baseline'
+
       - name: Configure CMake
         shell: cmd
         run: |
