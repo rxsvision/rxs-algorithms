@@ -43,7 +43,9 @@ jobs:
       - name: Setup vcpkg
         uses: lukka/run-vcpkg@v11
         with:
-          vcpkgGitCommitId: "fb67f8d52560208f80b08db2528631a73a6e0d0c"
+          # Must match "builtin-baseline" in vcpkg.json: the version database
+          # used to resolve port versions comes from this checkout.
+          vcpkgGitCommitId: "db20020a4860fff83f4345c0f67f24eba553b7d7"
 
       - name: Configure CMake
         shell: cmd
