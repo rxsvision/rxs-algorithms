@@ -9,7 +9,9 @@
         },
         {
             "name": "opencv4",
-            "version>=": "4.8.0"
+            "version>=": "4.8.0",
+            "default-features": false,
+            "features": [ "calib3d", "jpeg", "png", "tiff", "highgui" ]
         },
         {
             "name": "eigen3",
